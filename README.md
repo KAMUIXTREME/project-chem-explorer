@@ -99,6 +99,10 @@ No hace falta ninguna variable de entorno: PubChem no pide clave.
 
 En la siguiente etapa se agregará una API propia (Express + MongoDB) con registro, inicio de sesión y una página donde cada persona guarde sus compuestos con notas.
 
+## Plan de trabajo
+
+Las tareas del proyecto están en el tablero de GitHub Projects [ChemExplorer](https://github.com/users/KAMUIXTREME/projects/1).
+
 ## Autor
 
 Carlos Mauricio Navarrete Magaña: [GitHub](https://github.com/KAMUIXTREME)
