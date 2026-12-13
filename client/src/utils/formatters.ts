@@ -1,14 +1,9 @@
-// Separa una fórmula molecular en texto y subíndices: "C9H8O4" →
-// [C, 9, H, 8, O, 4], marcando qué partes son números.
-export interface FormulaPart {
-  text: string;
-  isSubscript: boolean;
-}
+const SUBSCRIPT_DIGITS = '₀₁₂₃₄₅₆₇₈₉';
 
-export function splitFormula(formula: string): FormulaPart[] {
-  const parts = formula.match(/\d+|\D+/g) ?? [];
-
-  return parts.map((text) => ({ text, isSubscript: /^\d+$/.test(text) }));
+// Convierte los números de una fórmula molecular en subíndices Unicode:
+// "C9H8O4" → "C₉H₈O₄".
+export function toSubscriptFormula(formula: string): string {
+  return formula.replace(/\d/g, (digit) => SUBSCRIPT_DIGITS[Number(digit)]);
 }
 
 export function formatMolecularWeight(weight: string): string {

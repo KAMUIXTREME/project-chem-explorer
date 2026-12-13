@@ -1,8 +1,4 @@
 .formula {
   font-variant-numeric: tabular-nums;
-}
-
-.formula__index {
-  font-size: 0.75em;
-  line-height: 0;
+  white-space: nowrap;
 }
