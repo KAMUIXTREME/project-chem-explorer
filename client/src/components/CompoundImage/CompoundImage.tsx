@@ -9,16 +9,17 @@ interface CompoundImageProps {
   className: string;
 }
 
-type ImageState = 'initial' | 'retrying' | 'failed';
+type ImageState = 'initial' | 'waiting' | 'retrying' | 'failed';
 
 // Estructura 2D del compuesto. Si PubChem no entrega la imagen (por ejemplo,
-// cuando limita las peticiones), se reintenta una vez; si vuelve a fallar, se
-// muestra un dibujo genérico en su lugar.
+// cuando limita las peticiones), se muestra un dibujo genérico y se reintenta
+// una vez; si vuelve a fallar, el dibujo genérico se queda.
 function CompoundImage({ src, title, size, className }: CompoundImageProps) {
   const [imageState, setImageState] = useState<ImageState>('initial');
 
   const handleError = (): void => {
     if (imageState === 'initial') {
+      setImageState('waiting');
       setTimeout(() => setImageState('retrying'), IMAGE_RETRY_DELAY_MS);
     } else {
       setImageState('failed');
@@ -27,6 +28,7 @@ function CompoundImage({ src, title, size, className }: CompoundImageProps) {
 
   const imageSources: Record<ImageState, string> = {
     initial: src,
+    waiting: placeholder,
     retrying: src + '&retry=1',
     failed: placeholder,
   };
@@ -39,7 +41,11 @@ function CompoundImage({ src, title, size, className }: CompoundImageProps) {
       width={size}
       height={size}
       loading="lazy"
-      onError={imageState === 'failed' ? undefined : handleError}
+      onError={
+        imageState === 'initial' || imageState === 'retrying'
+          ? handleError
+          : undefined
+      }
     />
   );
 }
