@@ -1,0 +1,45 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.page {
+  margin: 0;
+  background-color: #f3f5f9;
+  color: #1a1b22;
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page__content {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page__main {
+  flex-grow: 1;
+  padding-bottom: 80px;
+}
+
+.page__section {
+  width: 100%;
+  max-width: 1232px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+@media screen and (max-width: 480px) {
+  .page__section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .page__main {
+    padding-bottom: 56px;
+  }
+}
