@@ -1,0 +1,15 @@
+.header {
+  background-color: #fff;
+  border-bottom: 1px solid #e3e7ee;
+}
+
+.header__container {
+  min-height: 72px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
