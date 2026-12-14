@@ -147,3 +147,17 @@
     align-self: stretch;
   }
 }
+
+.compound__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.compound__actions {
+  margin-top: 8px;
+}
+
+.compound__actions .compound__external-link {
+  margin-top: 0;
+}

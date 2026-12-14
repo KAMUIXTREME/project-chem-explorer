@@ -1,4 +1,9 @@
+import { useContext } from 'react';
 import { Link } from 'react-router-dom';
+import SaveButton from '../SaveButton/SaveButton';
+import NoteEditor from '../NoteEditor/NoteEditor';
+import FavoritesContext from '../../contexts/FavoritesContext';
+import type { Favorite } from '../../types/api';
 import CompoundImage from '../CompoundImage/CompoundImage';
 import Formula from '../Formula/Formula';
 import type { Compound } from '../../types/compound';
@@ -6,9 +11,16 @@ import { formatMolecularWeight } from '../../utils/formatters';
 
 interface CompoundCardProps {
   compound: Compound;
+  // Si llega, la tarjeta está en «Mis compuestos»: muestra la nota y el
+  // botón para quitarla.
+  favorite?: Favorite;
 }
 
-function CompoundCard({ compound }: CompoundCardProps) {
+function CompoundCard({ compound, favorite }: CompoundCardProps) {
+  const { favorites, pendingCids, onToggleFavorite, onDeleteFavorite } =
+    useContext(FavoritesContext);
+  const isSaved = favorites.some((item) => item.cid === compound.cid);
+  const isPending = pendingCids.includes(compound.cid);
   const { cid, title, formula, molecularWeight, iupacName, imageUrl } =
     compound;
 
@@ -43,12 +55,32 @@ function CompoundCard({ compound }: CompoundCardProps) {
             <dd className="compound-card__value">{cid}</dd>
           </div>
         </dl>
-        <Link
-          className="button button_variant_outline compound-card__link"
-          to={'/compounds/' + cid}
-        >
-          Ver detalles
-        </Link>
+        {favorite && <NoteEditor favorite={favorite} />}
+        <div className="compound-card__actions">
+          <Link
+            className="button button_variant_outline compound-card__link"
+            to={'/compounds/' + cid}
+          >
+            Ver detalles
+          </Link>
+          {favorite ? (
+            <button
+              className="button button_variant_danger compound-card__link"
+              type="button"
+              disabled={isPending}
+              onClick={() => onDeleteFavorite(favorite)}
+            >
+              {isPending ? 'Quitando…' : 'Quitar'}
+            </button>
+          ) : (
+            <SaveButton
+              isSaved={isSaved}
+              isPending={isPending}
+              title={title}
+              onClick={() => onToggleFavorite(compound)}
+            />
+          )}
+        </div>
       </div>
     </article>
   );
