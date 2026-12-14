@@ -1,0 +1,41 @@
+.not-found {
+  padding-top: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.not-found__code {
+  margin: 0;
+  color: #2f71e5;
+  font-size: 96px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.not-found__title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.not-found__text {
+  margin: 0 0 8px;
+  color: #4b5262;
+}
+
+@media screen and (max-width: 480px) {
+  .not-found {
+    padding-top: 48px;
+  }
+
+  .not-found__code {
+    font-size: 72px;
+  }
+
+  .not-found__title {
+    font-size: 24px;
+  }
+}

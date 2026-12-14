@@ -1,0 +1,23 @@
+@import url('./vendor/normalize.css');
+@import url('./vendor/fonts.css');
+
+@import url('./blocks/page.css');
+@import url('./blocks/visually-hidden.css');
+@import url('./blocks/button.css');
+@import url('./blocks/header.css');
+@import url('./blocks/logo.css');
+@import url('./blocks/navigation.css');
+@import url('./blocks/hero.css');
+@import url('./blocks/search.css');
+@import url('./blocks/search-form.css');
+@import url('./blocks/results.css');
+@import url('./blocks/compound-list.css');
+@import url('./blocks/compound-card.css');
+@import url('./blocks/formula.css');
+@import url('./blocks/preloader.css');
+@import url('./blocks/status-message.css');
+@import url('./blocks/compound.css');
+@import url('./blocks/about.css');
+@import url('./blocks/project.css');
+@import url('./blocks/not-found.css');
+@import url('./blocks/footer.css');
