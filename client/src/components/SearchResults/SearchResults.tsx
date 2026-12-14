@@ -4,6 +4,7 @@ import StatusMessage from '../StatusMessage/StatusMessage';
 import type { SearchState } from '../../types/compound';
 import {
   ERROR_MESSAGE,
+  FORMULA_NOT_FOUND_HINT,
   NOT_FOUND_HINT,
   NOT_FOUND_MESSAGE,
 } from '../../utils/constants';
@@ -21,7 +22,7 @@ function SearchResults({
   hasLoadMoreError,
   onShowMore,
 }: SearchResultsProps) {
-  const { status, query, cids, compounds } = searchState;
+  const { status, query, mode, cids, compounds } = searchState;
   const hasMore = compounds.length < cids.length;
 
   return (
@@ -46,7 +47,7 @@ function SearchResults({
           <StatusMessage
             type="empty"
             title={NOT_FOUND_MESSAGE}
-            text={NOT_FOUND_HINT}
+            text={mode === 'formula' ? FORMULA_NOT_FOUND_HINT : NOT_FOUND_HINT}
           />
         )}
         {status === 'success' && (

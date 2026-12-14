@@ -24,6 +24,9 @@ export const NOT_FOUND_MESSAGE = 'No se encontró nada';
 export const NOT_FOUND_HINT =
   'Revisa la ortografía o prueba con el nombre en inglés (por ejemplo, caffeine en lugar de cafeína).';
 
+export const FORMULA_NOT_FOUND_HINT =
+  'Escribe cada elemento con mayúscula inicial y su cantidad detrás, por ejemplo C6H6 o C8H10N4O2.';
+
 export const SEARCH_SUGGESTIONS: SearchSuggestion[] = [
   { query: 'caffeine', mode: 'name', label: 'caffeine' },
   { query: 'aspirin', mode: 'name', label: 'aspirin' },
