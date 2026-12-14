@@ -11,7 +11,7 @@ export const IS_TEST = NODE_ENV === 'test';
 const DEVELOPMENT_DEFAULTS: Record<string, string> = {
   MONGODB_URI: 'mongodb://127.0.0.1:27017/chemexplorer',
   JWT_SECRET: 'dev-secret-solo-para-desarrollo',
-  CLIENT_ORIGIN: 'http://localhost:5173',
+  CLIENT_ORIGIN: 'http://localhost:3000,http://localhost:5173',
 };
 
 const readEnv = (name: string): string => {
