@@ -1,6 +1,5 @@
 import express from 'express';
 import cors from 'cors';
-import helmet from 'helmet';
 import { CLIENT_ORIGINS, IS_TEST, PORT } from './config.js';
 import connectDatabase from './utils/database.js';
 import router from './routes/index.js';
@@ -13,7 +12,7 @@ const app = express();
 // limitadores) ven la IP real de quien pide.
 app.set('trust proxy', 1);
 
-app.use(helmet());
+app.disable('x-powered-by');
 app.use(cors({ origin: CLIENT_ORIGINS }));
 app.use(express.json({ limit: '10kb' }));
 
