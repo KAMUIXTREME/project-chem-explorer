@@ -14,6 +14,9 @@ import {
   REQUEST_TIMEOUT_MS,
 } from './constants';
 
+// Símbolos de elementos con mayúscula inicial seguidos de su cantidad.
+const FORMULA_PATTERN = /^([A-Z][a-z]?\d*)+$/;
+
 const CARD_PROPERTIES = 'Title,MolecularFormula,MolecularWeight,IUPACName';
 const DETAIL_PROPERTIES =
   CARD_PROPERTIES +
@@ -106,7 +109,15 @@ export async function searchCompoundIds(
   query: string,
   mode: SearchMode,
 ): Promise<number[]> {
-  const encodedQuery = encodeURIComponent(query.trim());
+  const trimmedQuery = query.trim();
+
+  // PubChem responde 500 a una fórmula mal escrita (por ejemplo, c6h6): para
+  // quien busca, eso es "no se encontró nada", así que ni se envía.
+  if (mode === 'formula' && !FORMULA_PATTERN.test(trimmedQuery)) {
+    return [];
+  }
+
+  const encodedQuery = encodeURIComponent(trimmedQuery);
   // Un 400 aquí significa que el texto no es un nombre o una fórmula válida:
   // para quien busca, es lo mismo que no encontrar nada.
   const emptyStatuses = [400, 404];
@@ -169,12 +180,15 @@ export async function getCompounds(cids: number[]): Promise<Compound[]> {
 export async function getCompoundDetails(
   cid: number,
 ): Promise<CompoundDetails | null> {
+  // PubChem responde 400 a un CID imposible y, a un CID que no existe, 200
+  // sin fórmula: en los dos casos no hay compuesto que mostrar.
   const data = await request<PubChemPropertyTableResponse>(
     '/compound/cid/' + cid + '/property/' + DETAIL_PROPERTIES + '/JSON',
+    [400, 404],
   );
   const properties = data?.PropertyTable.Properties[0];
 
-  if (!properties) {
+  if (!properties || !properties.MolecularFormula) {
     return null;
   }
 

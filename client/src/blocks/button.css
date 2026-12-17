@@ -68,3 +68,20 @@
   border-color: #e4e8ef;
   color: #9aa3b2;
 }
+
+.button_variant_danger {
+  border-color: #d92d20;
+  background-color: transparent;
+  color: #b42318;
+}
+
+.button_variant_danger:hover {
+  border-color: #b42318;
+  background-color: #fff5f5;
+}
+
+.button_variant_danger:disabled {
+  border-color: #f3c2c2;
+  background-color: transparent;
+  color: #e0a3a0;
+}

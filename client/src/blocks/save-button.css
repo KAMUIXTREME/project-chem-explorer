@@ -1,0 +1,9 @@
+.save-button {
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: 15px;
+}
+
+.save-button_saved {
+  background-color: #eaf1fd;
+}

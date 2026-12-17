@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
+import SaveButton from '../SaveButton/SaveButton';
+import FavoritesContext from '../../contexts/FavoritesContext';
 import { Link, useParams } from 'react-router-dom';
 import CompoundImage from '../CompoundImage/CompoundImage';
 import ExternalLink from '../ExternalLink/ExternalLink';
@@ -26,7 +28,8 @@ interface DetailRow {
   value: string;
 }
 
-const CID_PATTERN = /^\d{1,10}$/;
+// Un CID de PubChem es un entero positivo (0 no existe).
+const CID_PATTERN = /^[1-9]\d{0,9}$/;
 
 const formatOptionalNumber = (value: number | null, unit = ''): string =>
   value === null ? 'Sin dato' : String(value) + unit;
@@ -35,6 +38,8 @@ function CompoundPage() {
   const { cid = '' } = useParams();
   const [result, setResult] = useState<DetailsResult | null>(null);
   const isValidCid = CID_PATTERN.test(cid);
+  const { favorites, pendingCids, onToggleFavorite } =
+    useContext(FavoritesContext);
 
   useEffect(() => {
     if (!isValidCid) {
@@ -150,12 +155,20 @@ function CompoundPage() {
                   ))}
                 </dl>
               </section>
-              <ExternalLink
-                className="button compound__external-link"
-                href={PUBCHEM_COMPOUND_PAGE_URL + '/' + details.cid}
-              >
-                Ver en PubChem
-              </ExternalLink>
+              <div className="compound__actions">
+                <SaveButton
+                  isSaved={favorites.some(({ cid: id }) => id === details.cid)}
+                  isPending={pendingCids.includes(details.cid)}
+                  title={details.title}
+                  onClick={() => onToggleFavorite(details)}
+                />
+                <ExternalLink
+                  className="button compound__external-link"
+                  href={PUBCHEM_COMPOUND_PAGE_URL + '/' + details.cid}
+                >
+                  Ver en PubChem
+                </ExternalLink>
+              </div>
             </div>
           </article>
         )}

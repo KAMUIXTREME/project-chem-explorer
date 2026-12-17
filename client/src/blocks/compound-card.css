@@ -101,3 +101,19 @@
     transform: none;
   }
 }
+
+.compound-card__actions {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.compound-card__actions .compound-card__link {
+  margin-top: 0;
+}
+
+.compound-card__actions .button {
+  padding-left: 12px;
+  padding-right: 12px;
+}

@@ -20,4 +20,9 @@
 @import url('./blocks/about.css');
 @import url('./blocks/project.css');
 @import url('./blocks/not-found.css');
+@import url('./blocks/auth.css');
+@import url('./blocks/save-button.css');
+@import url('./blocks/note.css');
+@import url('./blocks/favorites.css');
+@import url('./blocks/notification.css');
 @import url('./blocks/footer.css');

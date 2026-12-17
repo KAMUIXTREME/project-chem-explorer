@@ -1,15 +1,20 @@
 {
   "name": "project-chem-explorer",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "ChemExplorer: explorador de compuestos químicos con React, TypeScript y la API de PubChem",
+  "description": "ChemExplorer: explorador de compuestos químicos full stack con React, TypeScript, Express, MongoDB y la API de PubChem",
   "author": "Carlos Mauricio Navarrete Magaña",
   "license": "MIT",
   "scripts": {
-    "postinstall": "npm install --prefix client",
-    "dev": "npm run dev --prefix client",
-    "build": "npm run build --prefix client",
-    "lint": "npm run lint --prefix client",
-    "preview": "npm run preview --prefix client"
+    "postinstall": "npm install --prefix client && npm install --prefix server && node scripts/setup-env.mjs",
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "dev:client": "npm run dev --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "build": "npm run build --prefix server && npm run build --prefix client",
+    "lint": "npm run lint --prefix server && npm run lint --prefix client",
+    "test": "npm test --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
   }
 }

@@ -1,0 +1,68 @@
+.note {
+  padding: 12px;
+  border-radius: 12px;
+  background-color: #f6f8fc;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.note__text {
+  margin: 0;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.note__text_empty {
+  color: #8a93a3;
+  font-style: italic;
+}
+
+.note__input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d3dae6;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.note__input:focus {
+  outline: none;
+  border-color: #2f71e5;
+  box-shadow: 0 0 0 3px rgba(47, 113, 229, 0.25);
+}
+
+.note__error {
+  margin: 0;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.note__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.note__edit {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #2f71e5;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.note__edit:hover {
+  text-decoration: underline;
+}
+
+.note__edit_secondary {
+  color: #4b5262;
+}

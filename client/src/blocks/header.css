@@ -13,3 +13,47 @@
   justify-content: space-between;
   gap: 12px 24px;
 }
+
+.header__menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px 16px;
+  min-width: 0;
+}
+
+.header__account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.header__user {
+  max-width: 160px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header__button {
+  min-height: 40px;
+  padding: 8px 20px;
+  font-size: 15px;
+}
+
+@media screen and (max-width: 768px) {
+  .header__menu {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .header__account {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
