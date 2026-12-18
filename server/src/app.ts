@@ -20,7 +20,7 @@ app.use(router);
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-if (!IS_TEST) {
+if (!IS_TEST && !process.env.VERCEL) {
   connectDatabase().catch((err: unknown) => {
     console.error(MESSAGES.DB_CONNECTION_FAILED, err);
   });
